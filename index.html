@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilson W. Wandu | Solutions & Automation Architect</title>
+<meta name="description" content="Wilson W. Wandu, Solutions & Automation Architect in banking: enterprise automation, Power Platform, Azure solution design and AI-enabled transformation.">
+<meta name="theme-color" content="#17252E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+:root {
+  /* surfaces */
+  --ivory: #F1EEE7;        /* dominant page background */
+  --stone: #E8E4DC;        /* alternating sections */
+  --paper: #F8F6F1;        /* occasional cards */
+  --navy: #17252E;         /* hero, projected impact, diagrams, contact */
+  --navy-2: #1E303A;       /* raised surface on navy */
+
+  /* text */
+  --charcoal: #202B32;
+  --slate: #53616A;
+  --on-dark: #EEF1EE;
+  --on-dark-2: rgba(238, 241, 238, 0.70);
+  --on-dark-3: rgba(238, 241, 238, 0.50);
+
+  /* accents: teal guides the eye, sage supports */
+  --teal: #267F7A;         /* fills, markers, icons */
+  --teal-ink: #1E6964;     /* teal text on light surfaces (AA contrast) */
+  --sage: #DCE8E1;         /* accent on navy, soft washes */
+
+  /* lines */
+  --rule: rgba(32, 43, 50, 0.12);
+  --rule-strong: rgba(32, 43, 50, 0.24);
+  --rule-dark: rgba(238, 241, 238, 0.12);
+
+  /* type */
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-label: 0.75rem;
+  --fs-small: 0.875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.15rem, 1.5vw, 1.3rem);
+  --fs-h3: 1.35rem;
+  --fs-h2: clamp(2.3rem, 4.4vw, 3.5rem);
+  --fs-h1: clamp(3rem, 6.8vw, 5.75rem);
+
+  /* shape and rhythm */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(5rem, 10vw, 8.5rem);
+  --nav-h: 68px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans); font-size: var(--fs-body); line-height: 1.7;
+  color: var(--charcoal); background: var(--ivory);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.dark :focus-visible { outline-color: var(--sage); }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 200; background: var(--charcoal); color: var(--ivory); padding: 0.6rem 1rem; border-radius: var(--radius-sm); text-decoration: none; font-size: var(--fs-small); }
+.skip-link:focus { top: 1rem; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: var(--section-y) 0; position: relative; }
+.bg-ivory { background: var(--ivory); }
+.bg-stone { background: var(--stone); }
+.dark { background: var(--navy); color: var(--on-dark-2); }
+
+/* typography */
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--charcoal); letter-spacing: -0.015em; }
+h2 { font-size: var(--fs-h2); line-height: 1.06; max-width: 20ch; }
+h3 { font-size: var(--fs-h3); line-height: 1.25; }
+h1 em, h2 em, h3 em { font-style: italic; }
+.dark h1, .dark h2, .dark h3 { color: var(--on-dark); }
+.label {
+  font-family: var(--mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--slate);
+}
+.dark .label { color: var(--on-dark-3); }
+.lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--slate); max-width: 58ch; }
+.dark .lead { color: var(--on-dark-2); }
+
+/* section heading block: index label on its own line, editorial headline, short standfirst */
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+.section-head .label { grid-column: 1 / -1; display: flex; gap: 0.9rem; align-items: center; }
+.section-head .label::after { content: ''; height: 1px; width: 48px; background: var(--rule-strong); }
+.section-head .lead { justify-self: end; }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot.realised { background: var(--teal); }
+.dot.projected { border: 1.5px dashed var(--teal); }
+.dark .dot.projected { border-color: var(--sage); }
+
+.inline-list { display: flex; flex-wrap: wrap; gap: 0.15rem 0; color: var(--slate); font-size: 0.92rem; }
+.inline-list li:not(:last-child)::after { content: '·'; margin: 0 0.55rem; color: var(--rule-strong); }
+
+.text-link { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--teal-ink); font-weight: 500; font-size: 0.95rem; text-decoration: none; border-bottom: 1px solid rgba(30,105,100,0.35); padding-bottom: 1px; transition: border-color 0.2s; }
+.text-link:hover { border-bottom-color: var(--teal-ink); }
+.text-link svg { width: 14px; height: 14px; }
+
+/* =========================================================
+   3. NAVIGATION
+   ========================================================= */
+.site-nav { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h); color: var(--on-dark); border-bottom: 1px solid transparent; transition: color 0.35s var(--ease), border-color 0.35s var(--ease); }
+/* the blur lives on a pseudo-layer so the fixed mobile panel is not trapped inside the header */
+.site-nav::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.35s var(--ease); background: rgba(241, 238, 231, 0.9); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); }
+.site-nav.is-solid, .site-nav.is-open { color: var(--charcoal); border-bottom-color: var(--rule); }
+.site-nav.is-solid::before, .site-nav.is-open::before { opacity: 1; }
+.nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.brand { font-family: var(--serif); font-size: 1.3rem; letter-spacing: -0.01em; text-decoration: none; }
+.nav-links { display: flex; gap: 0.15rem; }
+.nav-links a { position: relative; display: block; padding: 0.5rem 0.8rem; font-size: var(--fs-small); text-decoration: none; opacity: 0.72; transition: opacity 0.2s; }
+.nav-links a:hover, .nav-links a.is-active { opacity: 1; }
+.nav-links a.is-active::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; transform: translateX(-50%); background: var(--sage); }
+.site-nav.is-solid .nav-links a.is-active::after { background: var(--teal); }
+.nav-right { display: flex; align-items: center; gap: 0.5rem; }
+.nav-cta { font-size: var(--fs-small); font-weight: 500; text-decoration: none; padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid currentColor; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.nav-cta:hover { background: var(--on-dark); color: var(--navy); border-color: var(--on-dark); }
+.site-nav.is-solid .nav-cta { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+.site-nav.is-solid .nav-cta:hover { background: var(--teal); border-color: var(--teal); }
+.menu-btn { display: none; width: 42px; height: 42px; place-items: center; border-radius: var(--radius-sm); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease), background 0.2s; }
+.menu-btn span { position: relative; }
+.menu-btn span::before, .menu-btn span::after { content: ''; position: absolute; left: 0; }
+.menu-btn span::before { top: -6px; } .menu-btn span::after { top: 6px; }
+.site-nav.is-open .menu-btn span { background: transparent; }
+.site-nav.is-open .menu-btn span::before { transform: translateY(6px) rotate(45deg); }
+.site-nav.is-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg); }
+.mobile-panel { display: none; }
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
+.hero { padding: calc(var(--nav-h) + clamp(3.5rem, 8vw, 7rem)) 0 clamp(4.5rem, 9vw, 7.5rem); position: relative; overflow: hidden; isolation: isolate; }
+.hero::before { /* blueprint grid, very faint, fading out to the edges */
+  content: ''; position: absolute; inset: 0; z-index: -2;
+  background-image: linear-gradient(rgba(238,241,238,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(238,241,238,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 25%, transparent 72%); mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 25%, transparent 72%);
+}
+.hero::after { /* controlled muted-teal ambient light */
+  content: ''; position: absolute; z-index: -1; width: 760px; height: 760px; right: -220px; top: -200px;
+  background: radial-gradient(circle, rgba(38,127,122,0.26) 0%, rgba(38,127,122,0) 65%);
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 6rem); align-items: center; }
+.hero-kicker { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: var(--fs-small); color: var(--on-dark-2); margin-bottom: 2.25rem; }
+.status { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.32rem 0.8rem 0.32rem 0.7rem; border: 1px solid var(--rule-dark); border-radius: 999px; color: var(--on-dark); }
+.status .dot { background: var(--sage); width: 6px; height: 6px; }
+.kicker-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--on-dark-3); }
+.hero h1 { font-size: var(--fs-h1); line-height: 0.98; letter-spacing: -0.028em; }
+.hero h1 span { display: block; }
+.hero h1 em { color: var(--sage); }
+.hero .lead { margin-top: 2.25rem; color: rgba(238,241,238,0.86); max-width: 40ch; }
+.hero-sub { margin-top: 1rem; color: var(--on-dark-2); max-width: 50ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; font-weight: 500; text-decoration: none; padding: 0.85rem 1.4rem; border-radius: 999px; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.btn svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease); }
+.btn:hover svg { transform: translateX(2px); }
+.btn-primary { background: var(--ivory); color: var(--charcoal); }
+.btn-primary:hover { background: var(--sage); }
+.btn-outline { color: var(--on-dark); border: 1px solid rgba(238,241,238,0.28); }
+.btn-outline:hover { border-color: var(--on-dark); }
+.honour { display: flex; gap: 0.75rem; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule-dark); font-size: 0.92rem; color: var(--on-dark-2); max-width: 46ch; }
+.honour svg { width: 20px; height: 20px; color: var(--sage); flex-shrink: 0; }
+.honour b { color: var(--on-dark); font-weight: 500; }
+
+.hero-figure { width: 100%; max-width: 580px; justify-self: end; }
+.portrait { position: relative; aspect-ratio: 17 / 10; border-radius: var(--radius); overflow: hidden; background: var(--navy-2); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,37,46,0) 70%, rgba(23,37,46,0.7) 100%); }
+.portrait figcaption { position: absolute; left: 1.1rem; bottom: 1rem; z-index: 2; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-2); }
+.sysmap { margin-top: 0.75rem; border: 1px solid var(--rule-dark); border-radius: var(--radius); padding: 0.95rem 1.1rem 0.75rem; background: rgba(30,48,58,0.6); }
+.sysmap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; }
+.sysmap svg { width: 100%; height: auto; }
+.sysmap .edge { fill: none; stroke: rgba(238,241,238,0.18); stroke-width: 1; }
+.sysmap .flow { fill: none; stroke: var(--sage); stroke-width: 1.3; stroke-dasharray: 3 61; stroke-linecap: round; opacity: 0.85; animation: flow 4.5s linear infinite; }
+.sysmap .flow.d2 { animation-delay: -1.1s; } .sysmap .flow.d3 { animation-delay: -2.2s; } .sysmap .flow.d4 { animation-delay: -3.3s; } .sysmap .flow.d5 { animation-delay: -0.6s; } .sysmap .flow.d6 { animation-delay: -2.8s; }
+.sysmap .node rect { fill: rgba(238,241,238,0.04); stroke: rgba(238,241,238,0.2); }
+.sysmap .node.hl rect { fill: rgba(38,127,122,0.45); stroke: rgba(220,232,225,0.55); }
+.sysmap .node text { fill: rgba(238,241,238,0.88); font-family: 'Geist', system-ui, sans-serif; font-size: 10px; font-weight: 500; }
+
+/* =========================================================
+   5. IMPACT (editorial metrics)
+   ========================================================= */
+.legend { display: flex; gap: 1.5rem; font-size: var(--fs-small); color: var(--slate); justify-self: end; }
+.legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.impact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: stretch; }
+.proj-panel { border-radius: var(--radius); padding: clamp(1.75rem, 3.5vw, 2.75rem); display: flex; flex-direction: column; position: relative; overflow: hidden; isolation: isolate; }
+.proj-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(238,241,238,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(238,241,238,0.03) 1px, transparent 1px); background-size: 36px 36px; }
+.proj-panel .label { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--sage); }
+.big-num { font-family: var(--serif); font-weight: 400; color: var(--on-dark); font-size: clamp(3.6rem, 7.5vw, 6.25rem); line-height: 0.95; letter-spacing: -0.03em; margin-top: auto; padding-top: 2.5rem; white-space: nowrap; }
+.proj-panel p.what { color: var(--on-dark-2); margin-top: 0.75rem; max-width: 30ch; }
+.fte { display: flex; align-items: baseline; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule-dark); color: var(--on-dark-2); font-size: 0.95rem; }
+.fte b { font-family: var(--serif); font-weight: 400; font-size: 2rem; color: var(--on-dark); line-height: 1; }
+
+.realised-block > .label { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.25rem; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metric { padding: 1.75rem 0; border-top: 1px solid var(--rule-strong); }
+.metric:nth-child(odd) { padding-right: 2rem; }
+.metric:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--rule); }
+.metric-num { font-family: var(--serif); font-size: clamp(2.8rem, 4.6vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--charcoal); }
+.metric-label { margin-top: 0.6rem; color: var(--slate); font-size: 0.98rem; line-height: 1.5; max-width: 28ch; }
+.metric .markets { margin-top: 0.7rem; font-size: 0.82rem; font-family: var(--mono); letter-spacing: 0.02em; color: var(--slate); }
+
+.recognition { margin-top: clamp(3.5rem, 7vw, 5rem); }
+.recognition > .label { display: block; margin-bottom: 1.25rem; }
+.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; }
+.award { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: grid; grid-template-columns: 24px 1fr; gap: 0 0.9rem; }
+.award svg { width: 22px; height: 22px; color: var(--teal); margin-top: 0.2rem; }
+.award h3 { font-size: 1.4rem; }
+.award p { color: var(--slate); font-size: 0.95rem; margin-top: 0.3rem; line-height: 1.5; grid-column: 2; }
+
+/* =========================================================
+   6. CAPABILITIES
+   ========================================================= */
+.cap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.cap { border-top: 1px solid var(--rule-strong); padding-top: 1.25rem; }
+.cap-index { font-family: var(--mono); font-size: var(--fs-label); color: var(--slate); letter-spacing: 0.06em; }
+.cap h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin: 0.65rem 0 0.9rem; line-height: 1.35; }
+.cap li { font-size: 0.95rem; line-height: 1.5; color: var(--slate); padding: 0.32rem 0; }
+.cap.tools .inline-list { font-size: 0.95rem; line-height: 1.9; color: var(--charcoal); }
+.cap.tools .inline-list li { padding: 0; }
+
+/* =========================================================
+   7. EXPERIENCE
+   ========================================================= */
+.xp-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
+.xp-aside { position: sticky; top: calc(var(--nav-h) + 2.5rem); }
+.xp-aside .section-head { margin-bottom: 0; grid-template-columns: 1fr; }
+.xp-aside .section-head .lead { justify-self: start; }
+.xp-aside h2 { font-size: clamp(2.1rem, 3.6vw, 3rem); }
+.ladder { margin-top: 2.75rem; border-left: 1px solid var(--rule-strong); }
+.ladder li { position: relative; padding: 0 0 1.15rem 1.35rem; font-size: 0.92rem; color: var(--slate); line-height: 1.4; }
+.ladder li::before { content: ''; position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--slate); }
+.ladder li.now { color: var(--charcoal); font-weight: 500; }
+.ladder li.now::before { background: var(--teal); border-color: var(--teal); }
+.ladder .yr { display: block; font-family: var(--mono); font-size: 0.72rem; font-weight: 400; color: var(--slate); }
+
+.role-current { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(1.75rem, 3.6vw, 2.75rem); }
+.role-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.now-label { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-ink); font-weight: 500; }
+.now-label .dot { width: 6px; height: 6px; }
+.role-date { font-family: var(--mono); font-size: 0.8rem; color: var(--slate); }
+.role-current h3 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.15; }
+.role-co { color: var(--slate); margin-top: 0.4rem; font-size: 0.98rem; }
+.bullets { margin-top: 1.5rem; display: grid; gap: 0.85rem; }
+.bullets li { position: relative; padding-left: 1.4rem; line-height: 1.65; color: var(--charcoal); font-size: 1rem; }
+.bullets li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 8px; height: 1px; background: var(--slate); }
+.role-recog { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); display: grid; gap: 0.6rem; }
+.role-recog li { display: flex; gap: 0.65rem; align-items: flex-start; font-size: 0.95rem; color: var(--charcoal); line-height: 1.45; }
+.role-recog svg { width: 17px; height: 17px; color: var(--teal); flex-shrink: 0; margin-top: 0.15rem; }
+.role-past { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 1.5rem; padding: 2.25rem 0; border-bottom: 1px solid var(--rule); }
+.role-past:first-child { margin-top: 1rem; }
+.role-past:last-child { border-bottom: 0; }
+.role-past .role-date { padding-top: 0.35rem; }
+.role-past h3 { font-size: 1.5rem; }
+.role-past .bullets { margin-top: 1rem; gap: 0.6rem; }
+.role-past .bullets li { font-size: 0.98rem; color: var(--slate); }
+
+/* =========================================================
+   8. PROJECTS
+   ========================================================= */
+.feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-bottom: clamp(3.5rem, 7vw, 5rem); margin-bottom: clamp(3.5rem, 7vw, 5rem); border-bottom: 1px solid var(--rule-strong); }
+.feature.reverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.feature.reverse .proj-visual { order: 2; }
+.proj-visual { border-radius: var(--radius); background: var(--navy); color: var(--on-dark-2); position: relative; overflow: hidden; isolation: isolate; padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; height: 250px; }
+.feature .proj-visual { height: 340px; padding: 1.75rem; }
+.proj-visual::before { content: ''; position: absolute; inset: 0; z-index: -1; }
+.motif-grid::before { background-image: linear-gradient(rgba(238,241,238,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(238,241,238,0.04) 1px, transparent 1px); background-size: 28px 28px; }
+.motif-dots::before { background-image: radial-gradient(rgba(238,241,238,0.1) 1px, transparent 1.2px); background-size: 18px 18px; }
+.motif-rings::before { background: radial-gradient(circle at 88% 16%, transparent 0 56px, rgba(220,232,225,0.08) 57px 58px, transparent 59px 104px, rgba(220,232,225,0.06) 105px 106px, transparent 107px 156px, rgba(220,232,225,0.045) 157px 158px, transparent 159px); }
+.motif-diag::before { background-image: repeating-linear-gradient(135deg, rgba(238,241,238,0.035) 0 1px, transparent 1px 14px); }
+.motif-bars::before { background-image: linear-gradient(90deg, rgba(238,241,238,0.04) 1px, transparent 1px); background-size: 40px 100%; }
+.motif-layers::before { background: linear-gradient(180deg, rgba(38,127,122,0.18), transparent 70%); }
+.pv-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.pv-head .label { color: var(--on-dark-3); }
+.pv-index { font-family: var(--serif); font-style: italic; font-size: 2.4rem; line-height: 0.8; color: rgba(238,241,238,0.25); }
+.pv-body { margin-block: auto; padding-top: 1rem; }
+
+/* diagrams */
+.dg { container-type: inline-size; width: 100%; }
+.dg-row { display: flex; align-items: center; }
+.dg-node { flex: 0 1 auto; min-width: 0; text-align: center; font-size: 0.8rem; font-weight: 500; line-height: 1.25; color: var(--on-dark); padding: 0.6rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid rgba(238,241,238,0.2); background: rgba(238,241,238,0.04); }
+.dg-node small { display: block; font-family: var(--mono); font-size: 0.64rem; font-weight: 400; color: var(--on-dark-3); margin-top: 0.2rem; letter-spacing: 0.03em; }
+.dg-node .step { display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--sage); opacity: 0.8; margin-bottom: 0.2rem; }
+.dg-node.is-hl { background: rgba(38,127,122,0.45); border-color: rgba(220,232,225,0.5); }
+.dg-node.is-hl small { color: rgba(238,241,238,0.75); }
+.dg-link { flex: 1 1 14px; min-width: 12px; height: 1px; background: rgba(220,232,225,0.3); position: relative; }
+.dg-link::before { content: ''; position: absolute; right: -1px; top: -3px; border: 3.5px solid transparent; border-left: 5px solid rgba(220,232,225,0.5); border-right: 0; }
+.dg-link::after { content: ''; position: absolute; top: -2px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--sage); animation: packet-x 3.6s var(--ease) infinite; }
+.dg-link:nth-of-type(4)::after { animation-delay: 0.7s; } .dg-link:nth-of-type(6)::after { animation-delay: 1.4s; }
+.dg-stack { display: flex; flex-direction: column; }
+.dg-stack .dg-node { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; text-align: left; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.dg-stack .dg-node small { margin: 0; }
+.dg-stack .dg-link { flex: 0 0 14px; width: 1px; height: 14px; min-width: 0; align-self: center; }
+.dg-stack .dg-link::before { right: auto; left: -3px; top: auto; bottom: -1px; border: 3.5px solid transparent; border-top: 5px solid rgba(220,232,225,0.5); border-bottom: 0; }
+.dg-stack .dg-link::after { left: -2px; top: 0; animation-name: packet-y; }
+@container (max-width: 430px) {
+  .dg-row { flex-direction: column; align-items: stretch; }
+  .dg-row .dg-node { text-align: left; }
+  .dg-row .dg-link { flex: 0 0 12px; width: 1px; height: 12px; min-width: 0; align-self: flex-start; margin-left: 1.25rem; }
+  .dg-row .dg-link::before { right: auto; left: -3px; top: auto; bottom: -1px; border: 3.5px solid transparent; border-top: 5px solid rgba(220,232,225,0.5); border-bottom: 0; }
+  .dg-row .dg-link::after { left: -2px; top: 0; animation-name: packet-y; }
+}
+
+.proj-text h3 { font-size: clamp(1.55rem, 2.4vw, 1.9rem); margin-top: 0.8rem; line-height: 1.15; }
+.feature .proj-text h3 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
+.role-line { margin-top: 0.9rem; font-size: 0.95rem; color: var(--charcoal); }
+.role-line span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-right: 0.5rem; }
+.proj-desc { margin-top: 1rem; color: var(--slate); line-height: 1.7; max-width: 60ch; }
+.highlight { display: flex; align-items: center; gap: 0.55rem; margin-top: 1.25rem; font-size: 0.95rem; font-weight: 500; color: var(--teal-ink); }
+.highlight svg { width: 17px; height: 17px; flex-shrink: 0; }
+.stack-line { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; gap: 0.9rem; align-items: baseline; }
+.stack-line .label { flex-shrink: 0; }
+.stack-line .inline-list { font-size: 0.9rem; }
+.proj-text .text-link { margin-top: 1.25rem; }
+.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); }
+.proj-grid .proj-text { padding-top: 1.75rem; }
+
+/* =========================================================
+   9. STORYTELLING / VIDEO
+   ========================================================= */
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem); }
+.media { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
+.media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0f1a21; }
+.media-play { display: none; }
+.js .media-play {
+  position: absolute; inset: 0; z-index: 2; width: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 1rem 1.15rem; text-align: left; color: var(--on-dark); isolation: isolate;
+  background:
+    linear-gradient(rgba(238,241,238,0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(238,241,238,0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 85% 120%, rgba(38,127,122,0.4), transparent 60%),
+    var(--navy);
+  transition: opacity 0.35s var(--ease), visibility 0.35s;
+}
+.media.is-playing .media-play { opacity: 0; visibility: hidden; }
+.mp-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-3); }
+.mp-title { font-family: var(--serif); font-size: 1.3rem; line-height: 1.15; max-width: 78%; }
+.mp-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(238,241,238,0.4); transition: transform 0.35s var(--ease), background 0.3s, color 0.3s; }
+.mp-btn svg { width: 16px; height: 16px; margin-left: 3px; }
+.media-play:hover .mp-btn, .media-play:focus-visible .mp-btn { background: var(--ivory); color: var(--navy); border-color: var(--ivory); transform: translate(-50%, -50%) scale(1.05); }
+.media-play:focus-visible { outline: 2px solid var(--sage); outline-offset: -4px; border-radius: var(--radius); }
+.story-text { padding-top: 1.4rem; }
+.story-text h3 { font-size: 1.4rem; margin-top: 0.6rem; }
+.story-text p { margin-top: 0.7rem; color: var(--slate); font-size: 0.98rem; line-height: 1.65; }
+.story-text p.label { margin-top: 0; font-size: var(--fs-label); }
+.story-text .highlight { margin-top: 1rem; font-size: 0.92rem; color: var(--teal-ink); }
+.story-text .inline-list { margin-top: 1rem; font-size: 0.86rem; }
+
+/* =========================================================
+   10. CREDENTIALS
+   ========================================================= */
+.cred-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 6rem); align-items: start; }
+.cred-layout > div > .label { display: block; margin-bottom: 1.25rem; }
+.edu { border-top: 1px solid var(--rule-strong); padding: 1.5rem 0 1.75rem; }
+.edu h3 { font-size: 1.6rem; line-height: 1.2; }
+.edu .uni { margin-top: 0.4rem; color: var(--charcoal); }
+.edu .year { font-family: var(--mono); font-size: 0.8rem; color: var(--slate); margin-top: 0.25rem; }
+.edu .year.ongoing { color: var(--teal-ink); }
+.building { margin-top: 1.25rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.building ul { margin-top: 0.75rem; display: grid; gap: 0.45rem; }
+.building li { position: relative; padding-left: 1.1rem; color: var(--charcoal); font-size: 0.98rem; line-height: 1.5; }
+.building li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 6px; height: 1px; background: var(--slate); }
+.cert-list { border-top: 1px solid var(--rule-strong); }
+.cert { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 2rem; align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+.cert-name { font-weight: 500; color: var(--charcoal); line-height: 1.4; }
+.cert-issuer { color: var(--slate); font-size: 0.9rem; text-align: right; }
+
+/* =========================================================
+   11. CONTACT AND FOOTER
+   ========================================================= */
+#contact { overflow: hidden; isolation: isolate; }
+#contact::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(238,241,238,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(238,241,238,0.03) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 80% at 15% 40%, #000 20%, transparent 70%); mask-image: radial-gradient(ellipse 70% 80% at 15% 40%, #000 20%, transparent 70%); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 6rem); align-items: end; }
+#contact h2 { font-size: clamp(2.8rem, 6.4vw, 5.25rem); line-height: 1; max-width: 13ch; letter-spacing: -0.025em; margin-top: 1.25rem; }
+#contact h2 em { color: var(--sage); }
+#contact .lead { margin-top: 1.5rem; }
+.loc { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 2rem; font-size: var(--fs-small); color: var(--on-dark-3); }
+.loc svg { width: 16px; height: 16px; }
+.contact-list { border-top: 1px solid var(--rule-dark); }
+.contact-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 18px; gap: 1rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--rule-dark); text-decoration: none; color: var(--on-dark); }
+.contact-row .val { font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
+.contact-row.primary .val { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.contact-row svg { width: 16px; height: 16px; color: var(--on-dark-3); transition: transform 0.3s var(--ease), color 0.2s; }
+.contact-row:hover .val { color: var(--sage); }
+.contact-row:hover svg { transform: translateX(3px); color: var(--sage); }
+footer { border-top: 1px solid var(--rule-dark); font-size: 0.82rem; }
+.foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; color: var(--on-dark-3); }
+.foot-inner a { text-decoration: none; color: var(--on-dark-2); }
+.foot-inner a:hover { color: var(--on-dark); }
+
+/* =========================================================
+   12. MOTION
+   ========================================================= */
+@keyframes flow { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+@keyframes packet-x { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 5px); opacity: 0; } }
+@keyframes packet-y { 0% { top: 0; opacity: 0; } 20%, 80% { opacity: 1; } 100% { top: calc(100% - 5px); opacity: 0; } }
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .sysmap .flow, .dg-link::after { display: none; }
+}
+
+/* =========================================================
+   13. RESPONSIVE
+   ========================================================= */
+@media (max-width: 1080px) {
+  .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .nav-links, .nav-right .nav-cta { display: none; }
+  .menu-btn { display: grid; }
+  .mobile-panel { display: block; position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0; background: var(--ivory); color: var(--charcoal); padding: 1.25rem var(--gutter) 2rem; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s; }
+  .site-nav.is-open .mobile-panel { opacity: 1; visibility: visible; transform: none; }
+  .mobile-panel a { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-family: var(--serif); font-size: 1.85rem; line-height: 1.2; }
+  .mobile-panel a.is-active { color: var(--teal-ink); }
+  .mobile-panel a span { font-family: var(--mono); font-size: 0.72rem; color: var(--slate); }
+  .mobile-panel .btn { margin-top: 1.75rem; width: 100%; justify-content: center; font-family: var(--sans); font-size: 1rem; background: var(--charcoal); color: var(--ivory); border: 0; padding: 1rem; }
+
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-figure { justify-self: start; max-width: 640px; }
+  .section-head { grid-template-columns: 1fr; }
+  .section-head .lead, .legend { justify-self: start; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .xp-layout { grid-template-columns: 1fr; }
+  .xp-aside { position: static; }
+  .ladder { display: none; }
+  .feature, .feature.reverse { grid-template-columns: 1fr; }
+  .feature.reverse .proj-visual { order: 0; }
+  .cred-layout { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  :root { --fs-body: 1rem; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .hide-sm { display: none; }
+  .awards { grid-template-columns: 1fr; }
+  .award { padding-bottom: 1.4rem; }
+  .cap-grid, .story-grid, .proj-grid { grid-template-columns: 1fr; }
+  .metric:nth-child(odd) { padding-right: 1.1rem; }
+  .metric:nth-child(even) { padding-left: 1.1rem; }
+  .metric-num { font-size: 2.5rem; }
+  .metric-label { font-size: 0.9rem; }
+  .role-past { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.75rem 0; }
+  .feature .proj-visual { height: auto; min-height: 280px; }
+  .proj-visual { height: auto; min-height: 240px; }
+  .stack-line { flex-direction: column; gap: 0.35rem; }
+  .cert { grid-template-columns: 1fr; }
+  .cert-issuer { text-align: left; }
+  .contact-row { grid-template-columns: 74px minmax(0, 1fr) 16px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 2.7rem; }
+  .big-num { font-size: 3.2rem; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a2.5 2.5 0 0 0 3 4M16 6h3a2.5 2.5 0 0 1-3 4M12 13v4M8.5 20h7M9.5 17h5"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5 2-5h3l-3.5 7"/><circle cx="12" cy="15.5" r="5"/><path d="M11 14l1-1v5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  </defs>
+</svg>
+
+<!-- NAVIGATION -->
+<header class="site-nav" id="siteNav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Wilson W. Wandu, back to top">Wilson Wandu</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#skills">Expertise</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#storytelling">Storytelling</a></li>
+        <li><a href="#about">Credentials</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="nav-cta">Contact</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <nav aria-label="Mobile">
+      <a href="#impact">Impact <span>01</span></a>
+      <a href="#skills">Expertise <span>02</span></a>
+      <a href="#experience">Experience <span>03</span></a>
+      <a href="#projects">Projects <span>04</span></a>
+      <a href="#storytelling">Storytelling <span>05</span></a>
+      <a href="#about">Credentials <span>06</span></a>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero dark" id="top" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-kicker reveal">
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to opportunities</span>
+        <span class="kicker-sep hide-sm" aria-hidden="true"></span>
+        <span class="hide-sm">Wilson W. Wandu</span>
+        <span class="kicker-sep" aria-hidden="true"></span>
+        <span>Nairobi, Kenya</span>
+      </div>
+
+      <h1 id="hero-title" class="reveal" style="--d:.06s">
+        <span>Solutions &amp;</span>
+        <span>Automation</span>
+        <span><em>Architect</em></span>
+      </h1>
+
+      <p class="lead reveal" style="--d:.12s">I design enterprise automation and digital solutions in banking, turning business problems into process models, architecture blueprints, prototypes and working platforms on Power Platform, UiPath and Azure.</p>
+      <p class="hero-sub reveal" style="--d:.16s">I architect and govern AI-enabled and agentic solutions, and work alongside engineering teams to take them from concept to production.</p>
+
+      <div class="hero-actions reveal" style="--d:.2s">
+        <a href="#projects" class="btn btn-primary">View My Work <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        <a href="mailto:wilsonwwandu@outlook.com" class="btn btn-outline">Get in Touch <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <p class="honour reveal" style="--d:.26s"><svg aria-hidden="true"><use href="#i-award"/></svg><span><b>Innovator of the Year</b>, Technology &amp; Operations 2026 Awards, NCBA Bank</span></p>
+    </div>
+
+    <div class="hero-figure reveal" style="--d:.14s">
+      <figure class="portrait">
+        <img src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/Innovator.jpg" alt="Wilson W. Wandu receiving the Innovator of the Year award at the NCBA Technology &amp; Operations 2026 Awards" width="4909" height="3334" fetchpriority="high">
+        <figcaption>Innovator of the Year · 2026</figcaption>
+      </figure>
+      <div class="sysmap" role="img" aria-label="Illustration of an enterprise system map: business processes flowing through automation, AI agents and data to insight.">
+        <div class="sysmap-head"><span class="label">Enterprise system map</span></div>
+        <svg viewBox="0 0 320 132" aria-hidden="true">
+          <path class="edge" d="M74 66 C104 66 104 24 130 24"/><path class="edge" d="M74 66 H130"/><path class="edge" d="M74 66 C104 66 104 108 130 108"/>
+          <path class="edge" d="M196 24 C222 24 222 66 246 66"/><path class="edge" d="M196 66 H246"/><path class="edge" d="M196 108 C222 108 222 66 246 66"/>
+          <path class="flow" d="M74 66 C104 66 104 24 130 24"/><path class="flow d2" d="M74 66 H130"/><path class="flow d3" d="M74 66 C104 66 104 108 130 108"/>
+          <path class="flow d4" d="M196 24 C222 24 222 66 246 66"/><path class="flow d5" d="M196 66 H246"/><path class="flow d6" d="M196 108 C222 108 222 66 246 66"/>
+          <g class="node"><rect x="6" y="52" width="68" height="28" rx="6"/><text x="40" y="70" text-anchor="middle">Process</text></g>
+          <g class="node"><rect x="130" y="10" width="66" height="28" rx="6"/><text x="163" y="28" text-anchor="middle">Automation</text></g>
+          <g class="node hl"><rect x="130" y="52" width="66" height="28" rx="6"/><text x="163" y="70" text-anchor="middle">AI agents</text></g>
+          <g class="node"><rect x="130" y="94" width="66" height="28" rx="6"/><text x="163" y="112" text-anchor="middle">Data</text></g>
+          <g class="node"><rect x="246" y="52" width="68" height="28" rx="6"/><text x="280" y="70" text-anchor="middle">Insight</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section bg-ivory" id="impact" aria-labelledby="impact-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="label">01 · Impact &amp; achievements</p>
+      <h2 id="impact-title">Impact, <em>measured.</em></h2>
+      <div class="legend" aria-label="Legend">
+        <span><i class="dot realised" aria-hidden="true"></i>Realised</span>
+        <span><i class="dot projected" aria-hidden="true"></i>Projected</span>
+      </div>
+    </div>
+
+    <div class="impact-grid">
+      <article class="proj-panel dark reveal">
+        <p class="label"><i class="dot projected" aria-hidden="true"></i>Projected · Annual</p>
+        <p class="big-num"><span class="count" data-to="76000">76,000</span>+</p>
+        <p class="what">Projected annual man-hours saved by live digital solutions</p>
+        <p class="fte"><b><span class="count" data-to="37">37</span></b><span>FTEs equivalent, redirected to higher-value work</span></p>
+      </article>
+
+      <div class="realised-block reveal" style="--d:.08s">
+        <p class="label"><i class="dot realised" aria-hidden="true"></i>Realised · Live today</p>
+        <div class="metrics">
+          <div class="metric">
+            <p class="metric-num"><span class="count" data-to="15">15</span></p>
+            <p class="metric-label">Digital solutions live across 6 divisions &amp; 4 markets</p>
+            <p class="markets">Kenya · Uganda · Tanzania · Rwanda</p>
+          </div>
+          <div class="metric">
+            <p class="metric-num"><span class="count" data-to="3">3</span></p>
+            <p class="metric-label">AI agents built &amp; security-reviewed</p>
+          </div>
+          <div class="metric">
+            <p class="metric-num"><span class="count" data-to="30">30</span>+</p>
+            <p class="metric-label">BI dashboards delivered</p>
+          </div>
+          <div class="metric">
+            <p class="metric-num"><span class="count" data-to="4">4</span></p>
+            <p class="metric-label">Paper-based processes fully digitised on Power Apps</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recognition reveal">
+      <p class="label">Recognition</p>
+      <div class="awards">
+        <div class="award"><svg aria-hidden="true"><use href="#i-award"/></svg><h3>Innovator of the Year</h3><p>Technology &amp; Operations 2026 Awards, NCBA Bank</p></div>
+        <div class="award"><svg aria-hidden="true"><use href="#i-trophy"/></svg><h3>Winner</h3><p>NCBA Internal Hackathon (2026)</p></div>
+        <div class="award"><svg aria-hidden="true"><use href="#i-medal"/></svg><h3>3rd Place</h3><p>Microsoft Global Hackathon, Kenyan market (2026)</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section bg-stone" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="label">02 · What I do</p>
+      <h2 id="skills-title">End-to-end transformation <em>expertise</em></h2>
+      <p class="lead">From process discovery and solution architecture to deployment, adoption and executive storytelling.</p>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap reveal">
+        <span class="cap-index">01</span>
+        <h3>Solution Architecture &amp; UX</h3>
+        <ul>
+          <li>End-to-end solution design &amp; blueprints</li>
+          <li>Process discovery, BPMN &amp; BRD/PDD authoring</li>
+          <li>Systems integration &amp; workflow orchestration</li>
+          <li>UI/UX design &amp; high-fidelity prototyping (Figma, HTML/JS)</li>
+          <li>Static web apps &amp; custom CMS solutions</li>
+        </ul>
+      </div>
+      <div class="cap reveal" style="--d:.04s">
+        <span class="cap-index">02</span>
+        <h3>Business Intelligence</h3>
+        <ul>
+          <li>Power BI dashboard design &amp; delivery</li>
+          <li>Microsoft Fabric data pipelines</li>
+          <li>KPI framework design</li>
+          <li>Executive reporting &amp; data storytelling</li>
+          <li>Multi-source data integration</li>
+        </ul>
+      </div>
+      <div class="cap reveal" style="--d:.08s">
+        <span class="cap-index">03</span>
+        <h3>Automation &amp; Intelligent Systems</h3>
+        <ul>
+          <li>Architect UiPath RPA &amp; robotic process automation</li>
+          <li>Power Automate workflow design</li>
+          <li>Microsoft Copilot Studio (AI agents)</li>
+          <li>ETL pipeline architecture</li>
+          <li>Process optimization &amp; lean reporting</li>
+        </ul>
+      </div>
+      <div class="cap reveal" style="--d:.12s">
+        <span class="cap-index">04</span>
+        <h3>AI &amp; Emerging Tech</h3>
+        <ul>
+          <li>Agentic AI</li>
+          <li>Generative AI for Enterprise Use Cases</li>
+          <li>AI support assistant solution design</li>
+          <li>Conversational AI &amp; Chatbots</li>
+          <li>Multi-agent architectures &amp; RAG (solution design)</li>
+          <li>AI governance frameworks (ISO 42001, NIST AI RMF, EU AI Act)</li>
+        </ul>
+      </div>
+      <div class="cap reveal">
+        <span class="cap-index">05</span>
+        <h3>Stakeholder Enablement &amp; Change Management</h3>
+        <ul>
+          <li>Change Advisory Board (CAB) procedures &amp; presentation</li>
+          <li>Data storytelling for non-technical audiences</li>
+          <li>Explainer &amp; system training video production</li>
+          <li>Instructional design &amp; L&amp;D programs</li>
+          <li>Stakeholder management &amp; engagement</li>
+          <li>IT-to-business translation</li>
+        </ul>
+      </div>
+      <div class="cap reveal" style="--d:.04s">
+        <span class="cap-index">06</span>
+        <h3>Domain Knowledge</h3>
+        <ul>
+          <li>Banking &amp; financial services</li>
+          <li>ERP systems (Microsoft Dynamics NAV)</li>
+          <li>ITSM &amp; CRM platforms</li>
+          <li>Financial modelling &amp; valuation</li>
+          <li>SAP</li>
+        </ul>
+      </div>
+      <div class="cap reveal" style="--d:.08s">
+        <span class="cap-index">07</span>
+        <h3>Cloud Platforms</h3>
+        <ul>
+          <li>Azure Static Web Apps, Front Door, Cosmos DB &amp; Blob Storage</li>
+          <li>Azure DevOps, Git &amp; deployment workflows (with dev teams)</li>
+          <li>Microsoft Fabric data platform architecture</li>
+          <li>AWS cloud architecture concepts</li>
+        </ul>
+      </div>
+      <div class="cap tools reveal" style="--d:.12s">
+        <span class="cap-index">08</span>
+        <h3>Core tools &amp; platforms</h3>
+        <ul class="inline-list">
+          <li>Power BI</li><li>MS Fabric</li><li>UiPath</li><li>Copilot Studio</li><li>Power Apps</li><li>Power Automate</li><li>Dynamics NAV</li><li>Azure</li><li>AWS</li><li>Adobe Creative Suite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section bg-ivory" id="experience" aria-labelledby="xp-title">
+  <div class="container xp-layout">
+    <aside class="xp-aside">
+      <div class="section-head reveal">
+        <p class="label">03 · Where I've worked</p>
+        <h2 id="xp-title">From IT business planning to <em>solution architecture</em></h2>
+        <p class="lead">Across banking and financial services in Kenya.</p>
+      </div>
+      <ol class="ladder reveal" style="--d:.1s" aria-label="Career progression">
+        <li class="now"><span class="yr">2025 – Present</span>Digital Automation &amp; Analytics Architect</li>
+        <li><span class="yr">2024 – 2025</span>IT Business Analyst</li>
+        <li><span class="yr">2022 – 2024</span>Learning Analyst &amp; Instructional Designer</li>
+        <li><span class="yr">2019 – 2021</span>Business Analyst</li>
+        <li><span class="yr">2017 – 2018</span>Microsoft Dynamics NAV ERP Specialist</li>
+      </ol>
+    </aside>
+
+    <div>
+      <article class="role-current reveal">
+        <div class="role-top">
+          <span class="now-label"><i class="dot realised" aria-hidden="true"></i>Current role</span>
+          <span class="role-date">Oct 2025 – Present</span>
+        </div>
+        <h3>Digital Automation &amp; Analytics Architect</h3>
+        <p class="role-co">NCBA Bank Kenya · Business Process Management, Technology &amp; Innovation</p>
+        <ul class="bullets">
+          <li>Architect end-to-end automation and digital solutions across Power Apps, Power Automate and UiPath: solution scope, workflow orchestration, data models, integrations and reusable components</li>
+          <li>Produce architecture blueprints and solution diagrams defining system interactions, dependencies and governance controls; lead data platform architecture on Microsoft Fabric</li>
+          <li>Author BRDs and PDDs with quantified value cases, and extend solution design to the bank's subsidiaries in Uganda, Rwanda and Tanzania</li>
+          <li>Validate requirements through high-fidelity, role-based prototypes before build and enhance Power Apps UI/UX to drive adoption</li>
+          <li>Architect agentic and multi-agent AI solutions on Copilot Studio, Azure AI and Power Automate, applying ISO 42001, NIST AI RMF and EU AI Act to the bank's context</li>
+        </ul>
+        <ul class="role-recog" aria-label="Recognition in this role">
+          <li><svg aria-hidden="true"><use href="#i-award"/></svg>Innovator of the Year · Technology &amp; Operations 2026 Awards</li>
+          <li><svg aria-hidden="true"><use href="#i-trophy"/></svg>Winner · NCBA internal hackathon 2026</li>
+          <li><svg aria-hidden="true"><use href="#i-medal"/></svg>3rd place · Microsoft global hackathon, Kenyan market 2026</li>
+        </ul>
+      </article>
+
+      <div class="roles-past">
+        <article class="role-past reveal">
+          <p class="role-date">Feb 2024 – Oct 2025</p>
+          <div>
+            <h3>IT Business Analyst</h3>
+            <p class="role-co">NCBA Bank Kenya · IT Business Planning</p>
+            <ul class="bullets">
+              <li>Translated business needs into requirements, aligning technology initiatives with bank strategy</li>
+              <li>Played a key role in closing audit gaps for ISO/IEC 20000, ISO/IEC 27001 and PCI DSS, including ITSM training content that contributed to ISO/IEC 20000 certification</li>
+              <li>Lifted Microsoft Dynamics CRM usage from near-zero to 95% through adoption guides and explainer content</li>
+              <li>Managed IT budgeting and reporting; supported transformation programmes through business analysis and solution evaluation</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role-past reveal">
+          <p class="role-date">Dec 2022 – Feb 2024</p>
+          <div>
+            <h3>Learning Analyst &amp; Instructional Designer</h3>
+            <p class="role-co">NCBA Bank Kenya</p>
+            <ul class="bullets"><li>Designed bank-wide L&amp;D dashboards and reporting solutions; ran training needs assessments and managed training vendors</li></ul>
+          </div>
+        </article>
+        <article class="role-past reveal">
+          <p class="role-date">May 2019 – Dec 2021</p>
+          <div>
+            <h3>Business Analyst</h3>
+            <p class="role-co">Tambulika SACCO</p>
+            <ul class="bullets"><li>Led system documentation, workflow modelling and process redesign for a digital transformation programme, increasing efficiency and revenue by 30%</li></ul>
+          </div>
+        </article>
+        <article class="role-past reveal">
+          <p class="role-date">May 2017 – May 2018</p>
+          <div>
+            <h3>Microsoft Dynamics NAV ERP Specialist</h3>
+            <p class="role-co">Tambulika SACCO</p>
+            <ul class="bullets"><li>Led the transition to Dynamics NAV / Business Central, improving efficiency and data accuracy by 95% in the pilot</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section bg-stone" id="projects" aria-labelledby="proj-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="label">04 · Selected work</p>
+      <h2 id="proj-title">Architecture &amp; automation <em>projects</em></h2>
+      <p class="lead">Solutions I've conceived, architected or led, and the part I played in each.</p>
+    </div>
+
+    <!-- 01 MARA -->
+    <article class="feature reveal">
+      <div class="proj-visual motif-rings">
+        <div class="pv-head"><span class="label">Solution flow</span><span class="pv-index" aria-hidden="true">01</span></div>
+        <div class="pv-body">
+          <div class="dg" role="img" aria-label="Solution flow: ticket raised, then agent orchestration, then enterprise data sources, then resolution.">
+            <div class="dg-row">
+              <span class="dg-node">Ticket raised</span><span class="dg-link"></span>
+              <span class="dg-node is-hl">Agent orchestration</span><span class="dg-link"></span>
+              <span class="dg-node">Enterprise data sources</span><span class="dg-link"></span>
+              <span class="dg-node">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-text">
+        <p class="label">Agentic AI · Multi-agent</p>
+        <h3>MARA: Multi-Agent Response Assistant</h3>
+        <p class="role-line"><span>My role</span>Concept &amp; solution architecture</p>
+        <p class="proj-desc">A multi-agent AI assistant that automates ticket response and coordinates workflows across enterprise data sources. I architected the solution (agent responsibilities, workflow coordination and data integration) and benchmarked it against leading banking virtual assistants.</p>
+        <p class="highlight"><svg aria-hidden="true"><use href="#i-trophy"/></svg>Winner · NCBA internal hackathon 2026</p>
+        <div class="stack-line"><span class="label">Stack</span><ul class="inline-list"><li>Copilot Studio</li><li>Azure AI</li><li>Power Automate</li><li>Multi-agent design</li></ul></div>
+        <a class="text-link" href="#mara-pitch"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the pitch video</a>
+      </div>
+    </article>
+
+    <!-- 02 KIFARU -->
+    <article class="feature reverse reveal">
+      <div class="proj-visual motif-dots">
+        <div class="pv-head"><span class="label">Solution flow</span><span class="pv-index" aria-hidden="true">02</span></div>
+        <div class="pv-body">
+          <div class="dg" role="img" aria-label="Solution flow: detect campaign, anonymise indicators, regulator-hosted exchange, peer auto-match.">
+            <div class="dg-row">
+              <span class="dg-node">Detect campaign</span><span class="dg-link"></span>
+              <span class="dg-node">Anonymise indicators</span><span class="dg-link"></span>
+              <span class="dg-node is-hl">Regulator-hosted exchange</span><span class="dg-link"></span>
+              <span class="dg-node">Peer auto-match</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-text">
+        <p class="label">Financial crime · RegTech</p>
+        <h3>KIFARU: Fraud Intelligence Exchange</h3>
+        <p class="role-line"><span>My role</span>Solution concept</p>
+        <p class="proj-desc">A cross-institution fraud-intelligence exchange for Kenyan financial institutions: a fraud campaign detected in one institution is anonymised, published to a regulator-hosted exchange and matched automatically by peers. Our team built and demoed the MVP in about 12 hours.</p>
+        <p class="highlight"><svg aria-hidden="true"><use href="#i-medal"/></svg>3rd place · Microsoft global hackathon, Kenyan market</p>
+        <div class="stack-line"><span class="label">Focus</span><ul class="inline-list"><li>Solution architecture</li><li>Privacy-preserving sharing</li><li>Fraud intelligence</li></ul></div>
+      </div>
+    </article>
+
+    <div class="proj-grid">
+      <!-- 03 STORY HUB -->
+      <article class="reveal">
+        <div class="proj-visual motif-layers">
+          <div class="pv-head"><span class="label">Platform architecture</span><span class="pv-index" aria-hidden="true">03</span></div>
+          <div class="pv-body">
+            <div class="dg" role="img" aria-label="Platform architecture: public site, custom CMS portal, FastAPI, Cosmos DB and Blob Storage.">
+              <div class="dg-stack">
+                <span class="dg-node">Public site <small>Presentation</small></span><span class="dg-link"></span>
+                <span class="dg-node is-hl">Custom CMS portal <small>Content</small></span><span class="dg-link"></span>
+                <span class="dg-node">FastAPI <small>API</small></span><span class="dg-link"></span>
+                <span class="dg-node">Cosmos DB + Blob <small>Data &amp; media</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-text">
+          <p class="label">Azure · Static web app · CMS</p>
+          <h3>Innovation Story Hub</h3>
+          <p class="role-line"><span>My role</span>Delivery lead, UI/UX &amp; cloud set-up</p>
+          <p class="proj-desc">An Azure-hosted platform showcasing the bank's transformation stories, with a public site, an API and a custom content-management portal. I owned the UI/UX, set up Azure with the cloud team, reviewed code, guided developers and made the hosting calls when media performance needed fixing.</p>
+          <div class="stack-line"><span class="label">Stack</span><ul class="inline-list"><li>Azure Static Web Apps</li><li>Azure Front Door</li><li>Python / FastAPI</li><li>Cosmos DB</li><li>Blob Storage</li></ul></div>
+        </div>
+      </article>
+
+      <!-- 04 CX AWARDS -->
+      <article class="reveal" style="--d:.06s">
+        <div class="proj-visual motif-bars">
+          <div class="pv-head"><span class="label">Solution architecture</span><span class="pv-index" aria-hidden="true">04</span></div>
+          <div class="pv-body">
+            <div class="dg" role="img" aria-label="Solution architecture: submission on Power Apps, judging on Power Automate, showcase on a static web app.">
+              <div class="dg-row">
+                <span class="dg-node">Submission <small>Power Apps</small></span><span class="dg-link"></span>
+                <span class="dg-node is-hl">Judging <small>Power Automate</small></span><span class="dg-link"></span>
+                <span class="dg-node">Showcase <small>Static web app</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-text">
+          <p class="label">Power Platform · Web</p>
+          <h3>CX Excellence Awards Platform</h3>
+          <p class="role-line"><span>My role</span>Solution architecture &amp; prototyping</p>
+          <p class="proj-desc">A multi-role awards platform covering submission, judging and public showcase. Prototyped in React/TypeScript and Power Apps, then re-architected under a tight timeline: Power Platform for submission and judging workflows, a static web app for the public portal.</p>
+          <div class="stack-line"><span class="label">Stack</span><ul class="inline-list"><li>Power Apps</li><li>Power Automate</li><li>React / TypeScript</li><li>Static web app</li></ul></div>
+        </div>
+      </article>
+
+      <!-- 05 ACCOUNTABILITY BOARD -->
+      <article class="reveal">
+        <div class="proj-visual motif-grid">
+          <div class="pv-head"><span class="label">Solution design</span><span class="pv-index" aria-hidden="true">05</span></div>
+          <div class="pv-body">
+            <div class="dg" role="img" aria-label="Solution design: login and self-mapping, SharePoint storing JSON records, team dashboards, Power BI.">
+              <div class="dg-row">
+                <span class="dg-node">Login &amp; self-mapping</span><span class="dg-link"></span>
+                <span class="dg-node is-hl">SharePoint <small>JSON</small></span><span class="dg-link"></span>
+                <span class="dg-node">Team dashboards</span><span class="dg-link"></span>
+                <span class="dg-node">Power BI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-text">
+          <p class="label">Power Platform · Enterprise scale</p>
+          <h3>Weekly Accountability Board</h3>
+          <p class="role-line"><span>My role</span>Solution design</p>
+          <p class="proj-desc">A weekly done/not-done tracker designed for about 3,600 staff. People map themselves to division, unit and band at login; Band 6+ get filterable team dashboards. JSON-structured records keep SharePoint storage lean and reusable for future dashboards.</p>
+          <div class="stack-line"><span class="label">Stack</span><ul class="inline-list"><li>Power Apps</li><li>SharePoint</li><li>Role-based access</li><li>Power BI</li></ul></div>
+        </div>
+      </article>
+
+      <!-- 06 PROTOTYPES -->
+      <article class="reveal" style="--d:.06s">
+        <div class="proj-visual motif-diag">
+          <div class="pv-head"><span class="label">Design process</span><span class="pv-index" aria-hidden="true">06</span></div>
+          <div class="pv-body">
+            <div class="dg" role="img" aria-label="Design process: BRD, role-based prototype, stakeholder demo, build.">
+              <div class="dg-row">
+                <span class="dg-node"><span class="step">01</span>BRD</span><span class="dg-link"></span>
+                <span class="dg-node is-hl"><span class="step">02</span>Role-based prototype</span><span class="dg-link"></span>
+                <span class="dg-node"><span class="step">03</span>Stakeholder demo</span><span class="dg-link"></span>
+                <span class="dg-node"><span class="step">04</span>Build</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-text">
+          <p class="label">UI/UX · Prototyping</p>
+          <h3>Role-Based Solution Prototypes</h3>
+          <p class="role-line"><span>My role</span>UX design &amp; prototyping</p>
+          <p class="proj-desc">High-fidelity, clickable prototypes built against BRDs so stakeholders can test workflows before development, including a general-ledger reconciliation app that simulates four user roles and a branch handover (HOTO) management app with user guide.</p>
+          <div class="stack-line"><span class="label">Stack</span><ul class="inline-list"><li>Power Apps</li><li>HTML / CSS / JS</li><li>UX design</li><li>Requirements validation</li></ul></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STORYTELLING -->
+<section class="section bg-ivory" id="storytelling" aria-labelledby="story-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="label">05 · Storytelling &amp; design</p>
+      <h2 id="story-title">Storytelling &amp; <em>Design</em></h2>
+      <p class="lead">Data stories, pitch videos and system walkthroughs I designed and produced to explain complex solutions and drive adoption.</p>
+    </div>
+
+    <div class="story-grid">
+      <article class="reveal">
+        <div class="media">
+          <video controls preload="none" playsinline src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/BI-%20HR%20Diversity.mp4"></video>
+          <button class="media-play" type="button" aria-label="Play video: HR Diversity &amp; Inclusion Dashboard">
+            <span class="mp-top"><span>Video 01</span><span>BI Dashboard</span></span>
+            <span class="mp-btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="mp-title">HR Diversity &amp; Inclusion</span>
+          </button>
+        </div>
+        <div class="story-text">
+          <p class="label">Data Storytelling · BI Dashboard</p>
+          <h3>HR Diversity &amp; Inclusion Dashboard</h3>
+          <p>Analyzes workforce diversity using interactive BI visuals, highlighting gender distribution, departmental representation, and inclusion trends to support data-driven HR decisions.</p>
+          <ul class="inline-list"><li>Power BI</li><li>HR Analytics</li><li>Data Modelling</li></ul>
+        </div>
+      </article>
+
+      <article class="reveal" style="--d:.06s">
+        <div class="media">
+          <video controls preload="none" playsinline src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/Customer%20Churn%20Rate.mp4"></video>
+          <button class="media-play" type="button" aria-label="Play video: Customer Churn Rate Analysis">
+            <span class="mp-top"><span>Video 02</span><span>Customer Analytics</span></span>
+            <span class="mp-btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="mp-title">Customer Churn Rate</span>
+          </button>
+        </div>
+        <div class="story-text">
+          <p class="label">Data Storytelling · Customer Analytics</p>
+          <h3>Customer Churn Rate Analysis</h3>
+          <p>Explores customer retention using BI dashboards, identifying churn patterns, key risk factors, and actionable insights to improve customer loyalty and reduce attrition.</p>
+          <ul class="inline-list"><li>Power BI</li><li>Churn Modelling</li><li>Customer Insights</li></ul>
+        </div>
+      </article>
+
+      <article class="reveal" id="mara-pitch" style="--d:.12s">
+        <div class="media">
+          <video controls preload="none" playsinline src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/MARA-%20Problem%20Statement%20Multi%20Agent%20Response%20Assistant.mp4"></video>
+          <button class="media-play" type="button" aria-label="Play video: MARA, Problem Statement &amp; Pitch">
+            <span class="mp-top"><span>Video 03</span><span>Pitch · Agentic AI</span></span>
+            <span class="mp-btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="mp-title">MARA: Problem Statement &amp; Pitch</span>
+          </button>
+        </div>
+        <div class="story-text">
+          <p class="label">Pitch video · Agentic AI</p>
+          <h3>MARA: Problem Statement &amp; Pitch</h3>
+          <p>Introduces an AI-driven multi-agent system designed to automate responses, improve efficiency, and enhance decision-making through intelligent task coordination across data sources.</p>
+          <ul class="inline-list"><li>Agentic AI</li><li>LLM</li><li>Copilot Studio</li><li>Automation</li></ul>
+        </div>
+      </article>
+
+      <article class="reveal">
+        <div class="media">
+          <video controls preload="none" playsinline src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/Daraja%20System%20Training-%20Cut%20clip.mp4"></video>
+          <button class="media-play" type="button" aria-label="Play video: Daraja ITSM System Training">
+            <span class="mp-top"><span>Video 04</span><span>System Enablement</span></span>
+            <span class="mp-btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="mp-title">Daraja ITSM System Training</span>
+          </button>
+        </div>
+        <div class="story-text">
+          <p class="label">Data Storytelling · System Enablement</p>
+          <h3>Daraja ITSM System Training</h3>
+          <p>Training content guiding bank staff through ITSM ticket workflows and system features. This initiative directly contributed to NCBA Bank achieving ISO 20000 certification.</p>
+          <p class="highlight"><svg aria-hidden="true"><use href="#i-trend"/></svg>Contributed to ISO 20000 Certification</p>
+          <ul class="inline-list"><li>ITSM</li><li>Training</li><li>ISO 20000</li><li>Change Management</li></ul>
+        </div>
+      </article>
+
+      <article class="reveal" style="--d:.06s">
+        <div class="media">
+          <video controls preload="none" playsinline src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/CRM%20Training-Cut%20Clip.mp4"></video>
+          <button class="media-play" type="button" aria-label="Play video: CRM System Training &amp; Adoption">
+            <span class="mp-top"><span>Video 05</span><span>CRM Enablement</span></span>
+            <span class="mp-btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="mp-title">CRM System Training &amp; Adoption</span>
+          </button>
+        </div>
+        <div class="story-text">
+          <p class="label">Data Storytelling · CRM Enablement</p>
+          <h3>CRM System Training &amp; Adoption</h3>
+          <p>A walkthrough of CRM system functionality demonstrating how users manage customer interactions, update records, and streamline communication workflows, driving adoption from near-zero to 95% usage.</p>
+          <p class="highlight"><svg aria-hidden="true"><use href="#i-trend"/></svg>95% CRM adoption rate achieved</p>
+          <ul class="inline-list"><li>Microsoft CRM</li><li>Training</li><li>User Adoption</li></ul>
+        </div>
+      </article>
+
+      <article class="reveal" style="--d:.12s">
+        <div class="media">
+          <video controls preload="none" playsinline src="https://github.com/WWWandu/Wandu.github.io/raw/refs/heads/main/assets/Introduction%20CUstomer%20Self%20Service%20Portal.mp4"></video>
+          <button class="media-play" type="button" aria-label="Play video: Customer Self-Service Portal">
+            <span class="mp-top"><span>Video 06</span><span>Product Walkthrough</span></span>
+            <span class="mp-btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="mp-title">Customer Self-Service Portal</span>
+          </button>
+        </div>
+        <div class="story-text">
+          <p class="label">Product Walkthrough · Self-Service</p>
+          <h3>Customer Self-Service Portal</h3>
+          <p>Demonstrates a self-service platform enabling customers to access services and resolve issues independently, reducing dependency on support teams through smart automation.</p>
+          <ul class="inline-list"><li>Self-Service</li><li>Automation</li><li>Customer Experience</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="section bg-stone" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="label">06 · Background</p>
+      <h2 id="about-title">Education &amp; <em>Certifications</em></h2>
+      <p class="lead">A foundation in economics meets hands-on data engineering expertise.</p>
+    </div>
+
+    <div class="cred-layout">
+      <div class="reveal">
+        <p class="label">Education</p>
+        <div class="edu">
+          <h3>Master of Science in Artificial Intelligence</h3>
+          <p class="uni">Open University of Kenya</p>
+          <p class="year ongoing">Ongoing – Sep 2028</p>
+        </div>
+        <div class="edu">
+          <h3>BA Economics &amp; Finance</h3>
+          <p class="uni">Kenyatta University, Nairobi</p>
+          <p class="year">Graduated July 2021</p>
+        </div>
+        <div class="building">
+          <p class="label">Currently building</p>
+          <ul>
+            <li>MARA: multi-agent AI assistant (agentic architecture)</li>
+            <li>Resarv digital marketing content (tech start-up)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal" style="--d:.08s">
+        <p class="label">Certifications</p>
+        <ul class="cert-list">
+          <li class="cert"><span class="cert-name">Microsoft Certified: Power BI Data Analyst</span><span class="cert-issuer">Microsoft</span></li>
+          <li class="cert"><span class="cert-name">Certified Governance Professional (CAIP)</span><span class="cert-issuer">Datasec Artificial Intelligence</span></li>
+          <li class="cert"><span class="cert-name">Automation Design &amp; Robotics</span><span class="cert-issuer">Skillsoft</span></li>
+          <li class="cert"><span class="cert-name">Financial Modelling &amp; Valuation</span><span class="cert-issuer">Corporate Finance Institute · 2022</span></li>
+          <li class="cert"><span class="cert-name">Six Sigma Black Belt: KPIs &amp; Process Flows</span><span class="cert-issuer">Skillsoft</span></li>
+          <li class="cert"><span class="cert-name">Generative AI</span><span class="cert-issuer">Microsoft &amp; LinkedIn</span></li>
+          <li class="cert"><span class="cert-name">ITIL Foundation</span><span class="cert-issuer">AXELOS</span></li>
+          <li class="cert"><span class="cert-name">Certified Instructional Systems Designer</span><span class="cert-issuer">IHRM · 2023</span></li>
+          <li class="cert"><span class="cert-name">Adv. Certificate: Program &amp; Project Management</span><span class="cert-issuer">Udemy</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section dark" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <p class="label">07 · Let's connect</p>
+      <h2 id="contact-title">Let's architect what comes <em>next.</em></h2>
+      <p class="lead">Open to Senior Solutions / Automation Architect, AI Automation Lead, Power Platform and digital transformation roles worldwide.</p>
+      <p class="loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Nairobi, Kenya</p>
+    </div>
+    <div class="contact-list reveal" style="--d:.08s">
+      <a class="contact-row primary" href="mailto:wilsonwwandu@outlook.com"><span class="label">Email</span><span class="val">wilsonwwandu@outlook.com</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="contact-row" href="tel:+254716277841"><span class="label">Phone</span><span class="val">+254 716 277 841</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="contact-row" href="https://wwwandu.github.io/Wandu.github.io/" target="_blank" rel="noopener"><span class="label">Portfolio</span><span class="val">wwwandu.github.io/Wandu.github.io</span><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="contact-row" href="https://github.com/WWWandu" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="val">github.com/WWWandu</span><svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="dark">
+  <div class="container foot-inner">
+    <p>© 2026 Wilson W. Wandu · Built with HTML &amp; hosted on GitHub Pages · Nairobi, Kenya</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = 'IntersectionObserver' in window;
+  var nav = document.getElementById('siteNav');
+  var menuBtn = document.getElementById('menuBtn');
+  var hero = document.getElementById('top');
+
+  /* Nav turns solid once the dark hero has scrolled away */
+  if (io) {
+    new IntersectionObserver(function (e) { nav.classList.toggle('is-solid', !e[0].isIntersecting); },
+      { rootMargin: '-68px 0px 0px 0px' }).observe(hero);
+  } else { nav.classList.add('is-solid'); }
+
+  /* Mobile menu */
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  document.querySelectorAll('#mobilePanel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 960 && nav.classList.contains('is-open')) setMenu(false); });
+
+  /* Active section indicator */
+  var links = document.querySelectorAll('.nav-links a, #mobilePanel a');
+  if (io) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) {
+          var on = l.getAttribute('href') === '#' + en.target.id;
+          l.classList.toggle('is-active', on);
+          if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['impact', 'skills', 'experience', 'projects', 'storytelling', 'about', 'contact'].forEach(function (id) {
+      var s = document.getElementById(id); if (s) spy.observe(s);
+    });
+  }
+
+  /* Reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !io) { reveals.forEach(function (el) { el.classList.add('is-in'); }); }
+  else {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* Counters: final values are already in the HTML, animation is an enhancement */
+  if (!reduce && io) {
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, to = parseFloat(el.dataset.to), t0 = null, dur = 1400;
+        co.unobserve(el);
+        requestAnimationFrame(function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1);
+          el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(to);
+        });
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.count').forEach(function (el) { co.observe(el); });
+  }
+
+  /* Video previews: one plays at a time */
+  var videos = document.querySelectorAll('.media video');
+  document.querySelectorAll('.media').forEach(function (m) {
+    var v = m.querySelector('video'), b = m.querySelector('.media-play');
+    if (b) b.addEventListener('click', function () {
+      m.classList.add('is-playing');
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      v.focus();
+    });
+    v.addEventListener('play', function () {
+      m.classList.add('is-playing');
+      videos.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+    });
+  });
+
+  /* From the MARA project, land on the pitch video's play button */
+  document.querySelectorAll('a[href="#mara-pitch"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var btn = document.querySelector('#mara-pitch .media-play');
+      setTimeout(function () { if (btn) btn.focus({ preventScroll: true }); }, 600);
+    });
+  });
+})();
+</script>
+</body>
+</html>
